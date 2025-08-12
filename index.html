@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Registration System</title>
+  <meta name="description" content="A small student registration system with add/edit/delete, localStorage persistence and responsive layout." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Student Registration System</h1>
+    <p class="tagline">Register students, edit or delete records — data persists using localStorage.</p>
+  </header>
+
+  <main class="container">
+    <section class="form-card" aria-labelledby="form-title">
+      <h2 id="form-title">Register New Student</h2>
+      <form id="studentForm" novalidate>
+        <div class="row">
+          <label for="name">Student Name</label>
+          <input id="name" name="name" type="text" inputmode="text" placeholder="e.g. Riya Sharma" required />
+        </div>
+
+        <div class="row">
+          <label for="studentId">Student ID</label>
+          <input id="studentId" name="studentId" type="text" inputmode="numeric" placeholder="e.g. 1001" required />
+        </div>
+
+        <div class="row">
+          <label for="email">Email ID</label>
+          <input id="email" name="email" type="email" placeholder="e.g. example@mail.com" required />
+        </div>
+
+        <div class="row">
+          <label for="contact">Contact Number</label>
+          <input id="contact" name="contact" type="tel" inputmode="tel" placeholder="10+ digits" required />
+        </div>
+
+        <div class="row actions">
+          <button type="submit" id="saveBtn">Add Student</button>
+          <button type="button" id="resetBtn" class="muted">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="list-card" aria-labelledby="list-title">
+      <h2 id="list-title">Registered Students</h2>
+      <div id="listWrap" class="list-wrap" tabindex="0" aria-live="polite">
+        <table id="studentsTable" class="students-table" aria-describedby="list-title">
+          <thead>
+            <tr><th>Name</th><th>ID</th><th>Email</th><th>Contact</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="studentsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made for assignment — follow README for GitHub push instructions.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
